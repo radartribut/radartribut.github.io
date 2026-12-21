@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-BR" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Tributário: boletim tributário diário no WhatsApp</title>
+<meta name="description" content="Boletim tributário diário com a marca do advogado Cairon R. Santos: todo dia de manhã, um texto curto e um PDF na Comunidade do WhatsApp, com as fontes. R$ 19,90 por mês.">
+<link rel="canonical" href="https://radartribut.github.io/">
+<meta name="theme-color" content="#0F3053">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Radar Tributário">
+<meta property="og:title" content="Radar Tributário: boletim tributário diário no WhatsApp">
+<meta property="og:description" content="Todo dia de manhã, um texto curto e um PDF com os destaques tributários, a leitura de cada um e as fontes. R$ 19,90 por mês.">
+<meta property="og:url" content="https://radartribut.github.io/">
+<meta property="og:image" content="https://radartribut.github.io/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radar Tributário, boletim diário de notícias tributárias com a marca de Cairon R. Santos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radar Tributário: boletim tributário diário no WhatsApp">
+<meta name="twitter:description" content="Todo dia de manhã, um texto curto e um PDF com os destaques tributários e as fontes. R$ 19,90 por mês.">
+<meta name="twitter:image" content="https://radartribut.github.io/assets/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F3053'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%2358B7D5'%3ER%3C/text%3E%3C/svg%3E">
+
+<script>document.documentElement.classList.add("m-enter");setTimeout(function(){document.documentElement.classList.add("m-enter-done")},700)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --marca: #0F3053;
+  --marca-clara: #58B7D5;
+  --tinta: #3A3F45;
+  --papel: #FFFFFF;
+  --papel-2: #F4F7F9;
+  --traco: #E8ECF0;
+  --f-disp: "Source Serif 4", Georgia, serif;
+  --f-texto: "Open Sans", system-ui, sans-serif;
+  --muted: var(--tinta);
+  --raio: 10px;
+  --respiro: 96px;
+}
+@media (max-width: 767px) { :root { --respiro: 64px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--f-texto); font-size: 1.0625rem; line-height: 1.6;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { text-wrap: balance; font-family: var(--f-disp); font-weight: 600; line-height: 1.15; color: var(--marca); margin: 0; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -64px; background: var(--papel); color: var(--marca); padding: 8px 16px; border-radius: 999px; z-index: 10; }
+.skip:focus { top: 16px; }
+section { padding-block: var(--respiro); }
+.lead { max-width: 68ch; }
+.kicker { font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.kicker--claro { color: var(--marca-clara); }
+.ic { width: 24px; height: 24px; flex: none; }
+
+/* Botão */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--marca); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.2;
+  padding: 16px 28px; min-height: 52px; border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(15, 48, 83, .28);
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.btn .ic { width: 20px; height: 20px; transition: transform .18s ease; }
+.btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--marca) 80%, #000); box-shadow: 0 10px 22px rgba(15, 48, 83, .34); }
+.btn:hover .ic { transform: translateX(3px); }
+.btn:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+.nav a:focus-visible, .hero a:focus-visible, .fecho a:focus-visible { outline-color: var(--marca-clara); }
+.skip:focus-visible { outline-color: var(--marca); }
+.btn--claro { background: var(--marca-clara); color: var(--marca); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+.btn--claro:hover { background: color-mix(in srgb, var(--marca-clara) 75%, #fff); }
+.nota-botao { font-size: .9375rem; margin-top: 16px; }
+
+/* Hero */
+.nav { background: var(--marca); color: #fff; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
+.nav nav { display: flex; gap: 32px; }
+.nav nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: .9375rem; }
+.nav nav a:hover { color: var(--marca-clara); }
+.btn--nav { white-space: nowrap; padding: 10px 20px; min-height: 44px; font-size: .9375rem; box-shadow: none; }
+@media (max-width: 899px) { .nav nav { display: none; } }
+@media (max-width: 360px) { .btn--nav { white-space: normal; text-align: center; line-height: 1.15; min-width: 0; } }
+@media (max-width: 400px) { .marca { font-size: 1rem; } .btn--nav { padding: 10px 12px; font-size: .8125rem; } .topo { gap: 8px; } }
+.hero { background: var(--marca); color: #fff; padding-block: 32px var(--respiro); min-height: calc(100svh - 76px); display: flex; align-items: center; }
+.hero > .wrap { width: min(1200px, 100% - 48px); }
+.marca { font-family: var(--f-disp); font-weight: 600; font-size: 1.375rem; color: #fff; text-decoration: none; white-space: nowrap; }
+.marca span { color: var(--marca-clara); }
+.hero h1 { color: #fff; max-width: 18ch; }
+.hero-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.hero .lead { font-size: 1.25rem; line-height: 1.5; margin-top: 24px; color: #fff; max-width: 42ch; }
+.hero .acoes { margin-top: 32px; }
+.hero-visual { position: relative; display: flex; justify-content: flex-end; align-items: flex-start; }
+.hero-visual .celular { width: min(300px, 100%); }
+.fato {
+  position: absolute; right: 316px; bottom: 48px; width: 200px;
+  background: var(--papel); color: var(--tinta); border: 1px solid var(--traco);
+  border-radius: var(--raio); padding: 16px; font-size: .9375rem; line-height: 1.45;
+}
+.fato strong { display: block; font-family: var(--f-disp); color: var(--marca); font-size: 1.125rem; margin-bottom: 4px; }
+@media (max-width: 1100px) {
+  .hero-grade { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { flex-direction: column; align-items: center; gap: 16px; min-height: 0; }
+  .fato { position: static; width: min(300px, 100%); }
+}
+/* entrada do hero */
+@keyframes sobe { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.entra { animation: sobe .6s ease both; }
+.entra:nth-child(2) { animation-delay: .1s; }
+.entra:nth-child(3) { animation-delay: .2s; }
+
+/* Moldura de celular */
+.celular {
+  background: var(--marca); border: 6px solid var(--marca); border-radius: var(--raio);
+  box-shadow: 0 18px 40px rgba(15, 48, 83, .28); overflow: hidden;
+}
+.hero .celular { border-color: color-mix(in srgb, var(--marca-clara) 45%, var(--marca)); }
+.fecho .celular { border-color: var(--marca-clara); }
+.celular img { width: 100%; height: auto; border-radius: 4px; background: #fff; }
+
+/* Exemplar */
+.exemplar { background: var(--papel); }
+.exemplar h2 { max-width: 20ch; }
+.exemplar .lead { margin-top: 16px; }
+.exemplar .link-pdf { margin-top: 12px; font-weight: 700; }
+.celulares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+.celulares figure { margin: 0; }
+.celulares .celular { transition: transform .2s ease, box-shadow .2s ease; }
+.celulares .celular:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(15, 48, 83, .32); }
+.celulares .passo { font-size: .9375rem; font-weight: 700; color: var(--marca); margin-bottom: 12px; }
+@media (max-width: 1023px) { .celulares { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 599px) { .celulares { grid-template-columns: 1fr; } .celulares figure { width: 100%; } }
+
+/* Conteúdo da edição */
+.conteudo { background: var(--papel-2); }
+.conteudo h2 { max-width: 22ch; }
+.itens { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.itens li { background: var(--papel); border: 1px solid var(--traco); border-radius: var(--raio); padding: 24px; }
+.itens h3 { margin-bottom: 8px; }
+.itens .ic, .passos .ic { color: var(--marca-clara); width: 28px; height: 28px; margin-bottom: 12px; }
+.itens .destaque { grid-column: 1 / -1; }
+.estrutura { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.estrutura li { background: var(--papel-2); border: 1px solid var(--traco); border-radius: 999px; padding: 4px 16px; font-size: .9375rem; font-weight: 600; color: var(--marca); }
+@media (max-width: 767px) { .itens { grid-template-columns: 1fr; } }
+
+/* Vantagens */
+.vantagens h2 { max-width: 20ch; }
+.grade-vantagens { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+.grade-vantagens li { border-top: 3px solid var(--marca-clara); padding-top: 24px; transition: transform .18s ease; }
+.grade-vantagens li:hover { transform: translateY(-3px); }
+.grade-vantagens .ic { color: var(--marca-clara); width: 32px; height: 32px; margin-bottom: 16px; }
+.grade-vantagens h3 { margin-bottom: 8px; }
+.fontes { margin-top: 56px; background: var(--papel-2); border-radius: var(--raio); padding: 32px; }
+.fontes h3 { margin-bottom: 16px; }
+.fontes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fontes li { background: var(--papel); border: 1px solid var(--traco); border-radius: 999px; padding: 4px 16px; font-size: .9375rem; font-weight: 600; color: var(--marca); }
+@media (max-width: 1023px) { .grade-vantagens { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 599px) { .grade-vantagens { grid-template-columns: 1fr; } }
+
+/* Como funciona */
+.como { background: var(--papel-2); }
+.passos { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: p; }
+.passos li { counter-increment: p; background: var(--papel); border: 1px solid var(--traco); border-radius: var(--raio); padding: 32px 24px; }
+.passos li::before { content: counter(p); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--marca); color: var(--marca-clara); font-family: var(--f-disp); font-weight: 700; font-size: 1.375rem; margin-bottom: 16px; }
+.passos .ic { position: absolute; top: 32px; right: 24px; width: 32px; height: 32px; margin: 0; }
+.passos li { position: relative; }
+.passos h3 { margin-bottom: 8px; }
+@media (max-width: 767px) { .passos { grid-template-columns: 1fr; } }
+
+/* Preço */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 899px) { .split { grid-template-columns: 1fr; } }
+.preco-texto .lead { margin-top: 16px; }
+.cartao-preco {
+  max-width: 520px; width: 100%; margin: 0;
+  border: 1px solid var(--traco); border-top: 4px solid var(--marca-clara); border-radius: var(--raio);
+  padding: 40px 32px; background: var(--papel); box-shadow: 0 12px 32px rgba(15, 48, 83, .12);
+}
+.selo { display: inline-block; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--marca); background: var(--papel-2); border-radius: 999px; padding: 4px 16px; }
+.valor { font-family: var(--f-disp); font-weight: 600; font-size: 2.25rem; line-height: 1; color: var(--marca); margin: 16px 0 4px; }
+.valor small { font-family: var(--f-texto); font-size: 1.0625rem; font-weight: 400; color: var(--muted); }
+.inclui { list-style: none; margin: 24px 0 32px; padding: 0; display: grid; gap: 12px; }
+.inclui li { display: flex; gap: 12px; align-items: flex-start; }
+.inclui .ic { color: var(--marca-clara); width: 22px; height: 22px; margin-top: 3px; }
+.cartao-preco .btn { width: 100%; justify-content: center; }
+.cartao-preco .nota-botao { text-align: center; color: var(--muted); }
+
+/* FAQ */
+.faq { background: var(--papel-2); }
+.faq .split { align-items: start; margin-top: 40px; }
+.contato-cartao { background: var(--papel); border: 1px solid var(--traco); border-top: 4px solid var(--marca-clara); border-radius: var(--raio); padding: 32px; }
+.contato-cartao .ic { color: var(--marca-clara); width: 32px; height: 32px; margin-bottom: 16px; }
+.contato-cartao h3 { margin-bottom: 8px; }
+details { background: var(--papel); border: 1px solid var(--traco); border-radius: var(--raio); margin-bottom: 12px; }
+summary { cursor: pointer; font-family: var(--f-disp); font-weight: 600; font-size: 1.1875rem; color: var(--marca); padding: 20px 24px; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; border-radius: var(--raio); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--f-texto); font-size: 1.5rem; color: var(--marca-clara); flex: none; }
+details[open] summary::after { content: "\2212"; }
+details p { padding: 0 24px 24px; max-width: 68ch; }
+
+/* Fechamento e rodapé */
+.fecho { background: var(--marca); color: #fff; }
+.fecho h2 { color: #fff; max-width: 22ch; }
+.fecho p { color: #fff; margin: 16px 0 32px; max-width: 52ch; }
+.fecho .celular { width: min(280px, 100%); margin-inline: 0; }
+.fecho .nota-botao { color: #fff; margin-top: 16px; }
+footer { background: var(--marca); border-top: 1px solid rgba(255, 255, 255, .18); color: #fff; padding-block: 48px; font-size: .9375rem; }
+footer .wrap { display: grid; gap: 8px; }
+footer a { color: #fff; }
+footer .aviso { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .18); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .btn:hover, .celulares .celular:hover, .grade-vantagens li:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sorteio (taste 2.5.1): hero split (deal.mjs --type service --has ui). Paleta e tipo: os do DESIGN.md (start.mjs brand, serifa Source Serif 4 + Open Sans). Momento sorteado: pinned-chapters, descartado porque o DESIGN.md proíbe rolagem sequestrada. -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+    <symbol id="i-fonte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7m1.12-8.802a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949zM14 18v-7m4 7v-7M3 22h18M6 18v-7"/></symbol>
+    <symbol id="i-confere" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></symbol>
+    <symbol id="i-celular" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-manha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8m-7.07.93l1.41 1.41M2 18h2m16 0h2m-2.93-7.07l-1.41 1.41M22 22H2M8 6l4-4l4 4m0 12a4 4 0 0 0-8 0"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/></symbol>
+    <symbol id="i-enquete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12l2 2l4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5zm17 12H2"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap topo">
+    <a class="marca" translate="no" href="#principal">Radar <span>Tributário</span></a>
+    <nav aria-label="Seções da página">
+      <a href="#exemplar">Exemplar</a>
+      <a href="#vantagens">Vantagens</a>
+      <a href="#preco">Preço</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="btn btn--claro btn--nav" href="https://mpago.la/2fadWT5" data-compra>Quero participar</a>
+  </div>
+</header>
+
+<main id="principal">
+
+<section class="hero" aria-labelledby="t-hero" data-enter>
+  <div class="wrap">
+    <div class="hero-grade">
+      <div>
+        <p class="kicker kicker--claro entra">Boletim diário de Cairon R. Santos, advogado tributarista</p>
+        <h1 class="entra" id="t-hero">As notícias tributárias do dia, toda manhã no seu WhatsApp</h1>
+        <p class="lead entra">Por R$&nbsp;19,90 por mês, você recebe toda manhã um texto curto e um PDF na Comunidade do WhatsApp, com os destaques tributários do dia, a leitura de cada um e as fontes.</p>
+        <div class="acoes entra">
+          <a class="btn btn--claro" href="https://mpago.la/2fadWT5" data-compra>Quero participar <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <p class="nota-botao">R$&nbsp;19,90 por mês, preço promocional de lançamento.</p>
+        </div>
+      </div>
+      <div class="hero-visual entra">
+        <div class="celular">
+          <img src="assets/exemplar/p01.png" width="1228" height="2181" fetchpriority="high" alt="Capa da edição de 21/12/2026 do Radar Tributário, com a manchete do dia: Fazenda, AGU e Comitê Gestor do IBS vão propor ao STF adiar para 01/03/2027 a cobrança plena dos novos tributos">
+        </div>
+        <div class="fato">
+          <strong>Todo dia, de manhã</strong>
+          Texto curto e PDF no grupo de avisos da Comunidade.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exemplar" id="exemplar" aria-labelledby="t-exemplar">
+  <div class="wrap">
+    <h2 id="t-exemplar">Veja páginas de uma edição</h2>
+    <p class="lead">São páginas do PDF da edição de 21/12/2026, do jeito que chegam ao celular: o resumo do dia, os prazos e a análise da reforma tributária.</p>
+    <p class="link-pdf"><a href="assets/exemplar/Radar-Tributario-2026-12-21.pdf" target="_blank" rel="noopener">Abrir a edição completa em PDF</a></p>
+    <div class="celulares" id="exemplar-paginas">
+      <figure>
+        <p class="passo">Em 30 segundos</p>
+        <div class="celular"><a href="assets/exemplar/p02.png" target="_blank" rel="noopener" aria-label="Abrir a página 2 da edição em tamanho real"><img src="assets/exemplar/p02.png" width="1228" height="2181" loading="lazy" alt="Página com o resumo Em 30 segundos e o início da seção da reforma tributária, Onde a reforma está hoje"></a></div>
+      </figure>
+      <figure>
+        <p class="passo">Prazos da reforma</p>
+        <div class="celular"><a href="assets/exemplar/p04.png" target="_blank" rel="noopener" aria-label="Abrir a página 4 da edição em tamanho real"><img src="assets/exemplar/p04.png" width="1228" height="2181" loading="lazy" alt="Página Prazos que vêm aí, com as datas da reforma tributária e para quem vale cada uma"></a></div>
+      </figure>
+      <figure>
+        <p class="passo">A reforma hoje</p>
+        <div class="celular"><a href="assets/exemplar/p06.png" target="_blank" rel="noopener" aria-label="Abrir a página 6 da edição em tamanho real"><img src="assets/exemplar/p06.png" width="1228" height="2181" loading="lazy" alt="Destaque da reforma sobre a proposta de adiar para 01/03/2027 a cobrança de CBS, IBS e Imposto Seletivo, com as seções O que mudou e Para quem e desde quando"></a></div>
+      </figure>
+      <figure>
+        <p class="passo">Leitura do Radar e Na prática</p>
+        <div class="celular"><a href="assets/exemplar/p07.png" target="_blank" rel="noopener" aria-label="Abrir a página 7 da edição em tamanho real"><img src="assets/exemplar/p07.png" width="1228" height="2181" loading="lazy" alt="Continuação do destaque, com as seções Leitura do Radar e Na prática e as fontes clicáveis"></a></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="conteudo" id="edicao" aria-labelledby="t-edicao">
+  <div class="wrap">
+    <h2 id="t-edicao">O que vem em cada edição</h2>
+    <ul class="itens">
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <h3>Manchete do dia</h3>
+        <p>A notícia tributária mais importante da edição, em uma frase.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-manha"/></svg>
+        <h3>Em 30 segundos</h3>
+        <p>Os destaques do dia resumidos em poucas linhas, para a leitura rápida.</p>
+      </li>
+      <li class="destaque">
+        <svg class="ic" aria-hidden="true"><use href="#i-confere"/></svg>
+        <h3>Destaques com a mesma estrutura</h3>
+        <p>Cada destaque segue a mesma ordem, para você achar o que procura sem reler o texto inteiro.</p>
+        <ol class="estrutura">
+          <li>O que mudou</li>
+          <li>Para quem e desde quando</li>
+          <li>Leitura do Radar</li>
+          <li>Na prática</li>
+          <li>Fontes clicáveis</li>
+        </ol>
+      </li>
+      <li data-secao-reforma>
+        <svg class="ic" aria-hidden="true"><use href="#i-fonte"/></svg>
+        <h3>Seção da reforma tributária</h3>
+        <p>Um espaço dedicado às novidades da reforma tributária.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-fonte"/></svg>
+        <h3>Conexões entre as notícias</h3>
+        <p>O que um destaque do dia tem a ver com o outro.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg>
+        <h3>Gráficos</h3>
+        <p>Quando o dado pede, a comparação aparece em gráfico, com a fonte ao lado.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-enquete"/></svg>
+        <h3>Enquete do próximo vídeo</h3>
+        <p>Você vota no grupo no tema que o Cairon vai explicar no próximo vídeo.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="vantagens" id="vantagens" aria-labelledby="t-vantagens">
+  <div class="wrap">
+    <h2 id="t-vantagens">Por que assinar o Radar</h2>
+    <ul class="grade-vantagens">
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-fonte"/></svg>
+        <h3>Link para a fonte original</h3>
+        <p>Cada destaque traz o link da fonte, para você conferir ou repassar ao cliente.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg>
+        <h3>Leitura no celular</h3>
+        <p>O PDF tem o formato de tela do celular e chega no WhatsApp, sem aplicativo novo para instalar.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-enquete"/></svg>
+        <h3>Você escolhe o próximo vídeo</h3>
+        <p>A enquete diária define o tema que o Cairon vai explicar em vídeo.</p>
+      </li>
+    </ul>
+    <div class="fontes" id="fontes">
+      <h3>Fontes que o Radar lê</h3>
+      <ul>
+        <li>Receita Federal</li><li>Ministério da Fazenda</li><li>PGFN</li><li>CARF</li><li>CONFAZ</li>
+        <li>Comitê Gestor do IBS</li><li>Câmara dos Deputados</li><li>Senado Federal</li><li>STJ</li><li>Conjur</li><li>Migalhas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <h2 id="t-como">Três passos até a primeira edição</h2>
+    <ol class="passos">
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-confere"/></svg>
+        <h3>Assine pelo Mercado Pago</h3>
+        <p>O pagamento é uma assinatura mensal no cartão, feita na página segura do Mercado Pago.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg>
+        <h3>Entre na Comunidade</h3>
+        <p>Depois do pagamento, o link de entrada na Comunidade do WhatsApp aparece na tela.</p>
+      </li>
+      <li>
+        <svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <h3>Receba toda manhã</h3>
+        <p>As edições chegam no grupo de avisos, com um texto curto e o PDF.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="preco-secao" id="preco" aria-labelledby="t-preco">
+  <div class="wrap">
+    <div class="split">
+    <div class="preco-texto">
+      <h2 id="t-preco">Quanto custa</h2>
+      <p class="lead">Uma assinatura mensal dá acesso à Comunidade do WhatsApp, onde as edições do Radar Tributário chegam toda manhã.</p>
+    </div>
+    <div class="cartao-preco">
+      <span class="selo">Preço promocional de lançamento</span>
+      <p class="valor">R$&nbsp;19,90 <small>por mês</small></p>
+      <ul class="inclui">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Texto curto e PDF toda manhã</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Fontes clicáveis em cada destaque</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Enquete do próximo vídeo do Cairon</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg>Pagamento no cartão, pelo Mercado Pago</li>
+      </ul>
+      <a class="btn" href="https://mpago.la/2fadWT5" data-compra>Quero participar <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <p class="nota-botao">Cobrança mensal, sem fidelidade nem multa.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="perguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 id="t-faq">Perguntas frequentes</h2>
+    <div class="split">
+    <div class="faq-lista">
+      <details>
+        <summary>Como cancelo?</summary>
+        <p>É só escrever para <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a> pedindo o cancelamento. Não há fidelidade nem multa.</p>
+      </details>
+      <details>
+        <summary>E se eu me arrepender?</summary>
+        <p>Pelo Código de Defesa do Consumidor (art. 49), você pode desistir em até 7 dias e receber o valor de volta: basta escrever para o e-mail <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a>.</p>
+      </details>
+      <details>
+        <summary>Meu número aparece para os outros assinantes?</summary>
+        <p>Na Comunidade, o seu número fica visível só para os administradores e para quem já tem você nos contatos.</p>
+      </details>
+    </div>
+    <aside class="contato-cartao">
+      <svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>
+      <h3>Outra pergunta sobre o Radar?</h3>
+      <p>Escreva para <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a>.</p>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" id="entrar" aria-labelledby="t-fecho">
+  <div class="wrap split">
+    <div>
+      <h2 id="t-fecho">Assine hoje e receba a edição de amanhã</h2>
+      <p>Assine pelo Mercado Pago, entre na Comunidade e receba o Radar Tributário toda manhã por R$&nbsp;19,90 por mês.</p>
+      <a class="btn btn--claro" href="https://mpago.la/2fadWT5" data-compra>Quero participar <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <p class="nota-botao">Preço promocional de lançamento.</p>
+    </div>
+    <div class="celular"><img src="assets/exemplar/p11.png" width="1228" height="1064" loading="lazy" alt="Enquete da edição de 21/12/2026, que escolhe o tema do próximo vídeo do Cairon"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="closing">
+  <div class="wrap">
+    <p>Conteúdo de Cairon R. Santos, advogado tributarista, OAB/GO nº 12.313.</p>
+    <p>Vendido por Caue Dias.</p>
+    <p>Contato: <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a></p>
+    <p class="aviso">Conteúdo informativo; não substitui consultoria jurídica.</p>
+  </div>
+</footer>
+
+</body>
+</html>
