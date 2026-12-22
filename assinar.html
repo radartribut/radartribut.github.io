@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinar o Radar Tributário</title>
+<meta name="description" content="Assine o Radar Tributário por Pix ou cartão de crédito: R$ 19,90, com o botão de entrada no grupo do WhatsApp na própria tela.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://radartribut.github.io/assinar.html">
+<meta name="theme-color" content="#0F3053">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F3053'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%2358B7D5'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --marca: #0F3053; --marca-clara: #58B7D5; --tinta: #3A3F45; --papel: #FFFFFF; --papel-2: #F4F7F9; --traco: #E8ECF0;
+  --f-disp: "Source Serif 4", Georgia, serif; --f-texto: "Open Sans", system-ui, sans-serif;
+  --borda-campo: #6F7B88; /* borda de campo precisa de 3:1 sobre o branco; --traco não chega */
+  --erro: #B42318; --raio: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--f-texto); font-size: 1.0625rem; line-height: 1.6; }
+h1, h2 { font-family: var(--f-disp); font-weight: 600; line-height: 1.15; color: var(--marca); margin: 0; text-wrap: balance; }
+h1 { font-size: 1.75rem; } h2 { font-size: 1.5rem; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a, .opcao { touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+/* Topo: uma linha compacta com a marca e o preço; só a escolha mostra o bloco completo abaixo */
+.topo { background: var(--marca); }
+.topo > div { width: min(480px, 100% - 32px); margin-inline: auto; padding-block: 8px; line-height: 1.2; }
+.marca { display: inline-block; padding-block: 6px; font-family: var(--f-disp); font-weight: 600; font-size: 1.25rem; color: #fff; text-decoration: none; white-space: nowrap; }
+.marca span { color: var(--marca-clara); }
+.topo-preco { font-family: var(--f-disp); font-weight: 600; font-size: 1.25rem; color: #fff; white-space: nowrap; }
+body[data-estado="escolha"] .topo-preco { display: none; }
+
+.coluna { width: min(480px, 100% - 32px); margin-inline: auto; padding-block: 16px 48px; }
+.produto { display: none; padding-bottom: 24px; border-bottom: 1px solid var(--traco); margin-bottom: 24px; }
+body[data-estado="escolha"] .produto { display: block; }
+.coluna { padding-top: 16px; }
+body[data-estado="escolha"] .coluna { padding-top: 24px; }
+.produto p { margin-top: 8px; }
+.preco { font-family: var(--f-disp); font-weight: 600; color: var(--marca); font-size: 1.25rem; }
+.coluna a:not(.btn) { color: var(--marca); }
+
+.tela { display: grid; gap: 16px; }
+.tela > h2:focus, .painel-escuro h2:focus { outline: none; }
+.apoio { font-size: .9375rem; }
+.erro { color: var(--erro); font-size: .9375rem; font-weight: 600; }
+.aviso { background: var(--papel-2); border-radius: var(--raio); padding: 12px 16px; font-size: .9375rem; font-weight: 600; color: var(--marca); }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 56px; padding: 14px 24px; border: 2px solid var(--marca); border-radius: 999px; background: var(--marca); color: #fff; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
+.btn--secundario { background: var(--papel); color: var(--marca); }
+.btn .ic { width: 20px; height: 20px; flex: none; }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--marca) 80%, #000); box-shadow: 0 10px 22px rgba(15, 48, 83, .3); }
+  .btn--secundario:hover { background: var(--papel-2); box-shadow: none; }
+  .btn:disabled:hover { transform: none; box-shadow: none; }
+  .opcao:hover { border-color: var(--marca); transform: translateY(-2px); }
+}
+.btn:focus-visible, .opcao:focus-visible, .voltar:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+.voltar { justify-self: start; background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--marca); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.opcoes { display: grid; gap: 16px; }
+.opcao { display: grid; gap: 4px; width: 100%; text-align: left; cursor: pointer; background: var(--papel); border: 2px solid var(--borda-campo); border-radius: var(--raio); padding: 20px; min-height: 96px; transition: border-color .18s ease, transform .18s ease; }
+.opcao:active { transform: scale(.98); }
+.opcao strong { font-family: var(--f-disp); font-size: 1.375rem; font-weight: 600; color: var(--marca); }
+.opcao .valor { font-weight: 700; color: var(--marca); }
+.opcao .regra { font-size: .9375rem; }
+.opcao .acao { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--marca); }
+.opcao .acao .ic { width: 18px; height: 18px; }
+
+.campo { display: grid; gap: 8px; }
+.campo label, .campo .rotulo, .rotulo { font-weight: 700; font-size: .9375rem; color: var(--marca); }
+.campo input, .campo select, .campo textarea, .campo .iframe { width: 100%; min-height: 52px; padding: 12px 14px; background: var(--papel); border: 1px solid var(--borda-campo); border-radius: 8px; font-size: 1rem; }
+/* Campo do formulário seguro: a altura é do contêiner (borda inclusa) e o conteúdo, mesmo um iframe com a altura que o SDK definir, fica contido dentro da borda */
+.campo .iframe { display: flex; align-items: stretch; height: 52px; padding: 0 8px; overflow: hidden; }
+.campo .iframe > *, .campo .iframe iframe { width: 100%; height: 100% !important; max-height: 100%; min-height: 0; border: 0; margin: 0; display: block; }
+.campo .iframe input { padding: 0; background: transparent; border-radius: 0; }
+/* Validade e código lado a lado: os rótulos dividem a mesma linha, então os dois campos alinham mesmo quando um rótulo quebra em duas linhas */
+.duas { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 8px 16px; }
+.duas > .campo { grid-row: span 2; grid-template-rows: subgrid; gap: 8px; }
+.doc { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+.campo input[aria-invalid="true"] { border-color: var(--erro); }
+
+/* Pix: botão de copiar primeiro, código inteiro embaixo, QR depois */
+.pix-copia { display: grid; gap: 12px; }
+.pix-copia textarea { min-height: 0; resize: none; overflow: hidden; field-sizing: content; font-family: ui-monospace, Consolas, monospace; font-size: .875rem; line-height: 1.4; word-break: break-all; }
+.pix-qr { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.pix-qr img { width: min(240px, 100%); height: auto; aspect-ratio: 1; border: 1px solid var(--traco); border-radius: var(--raio); padding: 8px; background: #fff; }
+.situacao { display: flex; align-items: center; gap: 12px; background: var(--papel-2); border-radius: var(--raio); padding: 12px 16px; font-size: .9375rem; font-weight: 600; color: var(--marca); }
+.pulso { width: 12px; height: 12px; border-radius: 50%; background: var(--marca-clara); flex: none; animation: pulsa 1.4s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: .35; } }
+.esqueleto { display: grid; gap: 16px; }
+.esqueleto i { display: block; border-radius: var(--raio); background: linear-gradient(90deg, var(--papel-2), var(--traco), var(--papel-2)); background-size: 200% 100%; animation: brilho 1.4s linear infinite; }
+.esqueleto i:nth-child(1) { height: 32px; width: 70%; }
+.esqueleto i:nth-child(2), .esqueleto i:nth-child(3) { height: 96px; }
+@keyframes brilho { to { background-position: -200% 0; } }
+
+/* Aprovado: o botão do WhatsApp é o maior elemento da página */
+.painel-escuro { background: var(--marca); color: #fff; border-radius: var(--raio); padding: 32px 20px; display: grid; gap: 24px; }
+.painel-escuro h2 { color: #fff; }
+.painel-escuro :focus-visible { outline-color: #fff; }
+.btn--whats { min-height: 112px; font-size: 1.5rem; border-color: var(--marca-clara); background: var(--marca-clara); color: var(--marca); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
+.btn--whats .ic { width: 28px; height: 28px; }
+@media (hover: hover) { .btn--whats:hover { background: color-mix(in srgb, var(--marca-clara) 75%, #fff); } }
+
+.rodape { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--traco); font-size: .875rem; display: grid; gap: 4px; }
+.rodape a { display: inline-block; padding-block: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .btn:hover, .opcao:hover { transform: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7l-7 7"/></symbol>
+</defs></svg>
+
+<header class="topo"><div><a class="marca" translate="no" href="index.html">Radar <span>Tributário</span></a><span class="topo-preco" translate="no">, R$&nbsp;19,90</span></div></header>
+
+<main class="coluna" id="principal">
+  <div class="produto">
+    <h1>Assinar o Radar Tributário</h1>
+    <p>Todo dia de manhã, um texto curto e um PDF com os destaques tributários no grupo de avisos da Comunidade do WhatsApp.</p>
+    <p class="preco">R$&nbsp;19,90</p>
+  </div>
+
+  <section class="tela" data-tela="carregando" aria-busy="true" aria-label="Carregando">
+    <div class="esqueleto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="apoio" role="status">Carregando…</p>
+  </section>
+
+  <section class="tela" data-tela="escolha" hidden>
+    <h2 tabindex="-1">Como você prefere pagar?</h2>
+    <p class="aviso" id="aviso-escolha" role="status" hidden>O comprovante guardado neste aparelho não vale mais. Escolha como pagar.</p>
+    <div class="opcoes">
+      <button type="button" class="opcao" data-escolha="pix">
+        <strong>Pix</strong>
+        <span class="valor">R$&nbsp;19,90 por 30 dias</span>
+        <span class="regra">Para continuar depois dos 30 dias, você paga um novo Pix. Enviamos um lembrete por e-mail 3 dias antes de vencer.</span>
+        <span class="acao">Escolher Pix <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </button>
+      <button type="button" class="opcao" data-escolha="cartao">
+        <strong>Cartão de crédito</strong>
+        <span class="valor">R$&nbsp;19,90 por mês</span>
+        <span class="regra">Renovado automaticamente todo mês. Você cancela quando quiser, por e-mail.</span>
+        <span class="acao">Escolher cartão <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="tela" data-tela="pix-email" hidden>
+    <button type="button" class="voltar" data-voltar>Voltar</button>
+    <h2 tabindex="-1">Pagar com Pix</h2>
+    <p class="apoio" id="nota-renovacao" hidden>Os 30 dias novos começam quando o período atual terminar.</p>
+    <form id="form-pix" novalidate class="tela">
+      <div class="campo">
+        <label for="email-pix">Seu e-mail</label>
+        <input id="email-pix" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="go" placeholder="voce@email.com" aria-describedby="ajuda-email-pix erro-email-pix" required>
+        <p class="apoio" id="ajuda-email-pix">Usamos o e-mail para o lembrete de vencimento.</p>
+        <p class="erro" id="erro-email-pix" role="alert" hidden></p>
+      </div>
+      <button type="submit" class="btn" id="gerar-pix">Gerar Pix de R$&nbsp;19,90</button>
+    </form>
+  </section>
+
+  <section class="tela" data-tela="pix-aguardando" hidden>
+    <h2 tabindex="-1">Pague o Pix no app do seu banco</h2>
+    <p>R$&nbsp;19,90. O código vale até <strong id="pix-validade">--:--</strong>.</p>
+    <div class="pix-copia">
+      <button type="button" class="btn" id="copiar-codigo">Copiar código</button>
+      <p class="apoio" role="status" id="aviso-copia"></p>
+      <label class="rotulo" for="pix-codigo">Pix copia e cola</label>
+      <div class="campo"><textarea id="pix-codigo" readonly rows="1" spellcheck="false"></textarea></div>
+    </div>
+    <div class="pix-qr">
+      <img id="pix-qr" alt="QR Code do Pix" width="240" height="240">
+      <p class="apoio">Ou leia o QR Code com a câmera do app do banco.</p>
+    </div>
+    <p class="situacao" role="status"><span class="pulso" aria-hidden="true"></span><span id="pix-status">Aguardando o pagamento. Esta tela confirma sozinha.</span></p>
+    <button type="button" class="btn btn--secundario" id="verificar-pix">Já paguei, verificar agora</button>
+  </section>
+
+  <section class="tela" data-tela="pix-vencido" hidden>
+    <h2 tabindex="-1">O Pix venceu</h2>
+    <p>O código de pagamento passou do prazo. Gere um novo Pix para continuar.</p>
+    <button type="button" class="btn" id="novo-pix">Gerar novo Pix</button>
+    <button type="button" class="btn btn--secundario" data-escolha="cartao">Pagar com cartão</button>
+  </section>
+
+  <section class="tela" data-tela="encerrado" hidden>
+    <h2 tabindex="-1">Seus 30 dias terminaram</h2>
+    <p>O acesso por Pix vale por 30 dias. Para continuar recebendo o Radar, pague um novo Pix.</p>
+    <button type="button" class="btn" data-escolha="pix">Pagar um novo Pix</button>
+    <button type="button" class="btn btn--secundario" data-escolha="cartao">Pagar com cartão</button>
+  </section>
+
+  <section class="tela" data-tela="cartao" hidden>
+    <button type="button" class="voltar" data-voltar>Voltar</button>
+    <h2 tabindex="-1">Pagar com cartão de crédito</h2>
+    <p class="apoio">R$&nbsp;19,90 por mês, à vista no crédito, renovado automaticamente até você cancelar. O número, a validade e o código de segurança são digitados no formulário seguro do Mercado Pago.</p>
+    <p class="erro" id="erro-sdk" role="alert" hidden></p>
+    <div class="tela" id="acoes-sdk" hidden>
+      <button type="button" class="btn" data-escolha="pix">Pagar com Pix</button>
+      <button type="button" class="btn btn--secundario" id="recarregar-formulario">Tentar de novo</button>
+    </div>
+    <form id="form-cartao" novalidate class="tela">
+      <div class="tela" id="campos-cartao">
+        <div class="campo"><span class="rotulo" id="r-numero">Número do cartão</span><div class="iframe" id="campo-numero" role="group" aria-labelledby="r-numero"></div></div>
+        <div class="duas">
+          <div class="campo"><span class="rotulo" id="r-validade">Validade</span><div class="iframe" id="campo-validade" role="group" aria-labelledby="r-validade"></div></div>
+          <div class="campo"><span class="rotulo" id="r-cvv">Código de segurança</span><div class="iframe" id="campo-cvv" role="group" aria-labelledby="r-cvv"></div></div>
+        </div>
+        <div class="campo"><label for="campo-titular">Nome do titular</label><input id="campo-titular" name="cc-name" type="text" autocomplete="cc-name"></div>
+        <div class="campo"><label for="campo-doc">Documento do titular</label><div class="doc"><select id="campo-tipo-doc" name="tipo-documento" aria-label="Tipo de documento"></select><input id="campo-doc" name="documento" type="text" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="campo"><label for="campo-email-cartao">Seu e-mail</label><input id="campo-email-cartao" name="email" type="email" inputmode="email" autocomplete="email"></div>
+        <div hidden><select id="campo-emissor" name="emissor"></select><select id="campo-parcelas" name="parcelas"></select></div>
+      </div>
+      <p class="erro" id="erro-cartao" role="alert" hidden></p>
+      <button type="submit" class="btn" id="assinar-cartao" disabled>Assinar por R$&nbsp;19,90 por mês</button>
+      <p class="apoio" id="nota-cancelar">Para cancelar a renovação, escreva para <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a>.</p>
+    </form>
+  </section>
+
+  <section class="tela" data-tela="processando" aria-busy="true" hidden>
+    <h2 tabindex="-1" id="titulo-processando">Confirmando com o banco</h2>
+    <div class="esqueleto" aria-hidden="true"><i></i><i></i></div>
+    <p class="apoio" role="status" id="texto-processando">Mantenha esta página aberta. A resposta chega em alguns segundos.</p>
+  </section>
+
+  <section class="tela" data-tela="recusado" hidden>
+    <h2 tabindex="-1">O banco não autorizou o pagamento</h2>
+    <p>Nenhuma cobrança foi feita. O Pix costuma ser confirmado na hora, e o acesso chega logo depois do pagamento.</p>
+    <button type="button" class="btn" data-escolha="pix">Pagar com Pix</button>
+    <button type="button" class="btn btn--secundario" id="outro-cartao">Tentar outro cartão</button>
+  </section>
+
+  <section class="tela" data-tela="pendente" hidden>
+    <h2 tabindex="-1">Pagamento em análise</h2>
+    <p>O banco ainda está confirmando o pagamento. Quando ele aprovar, o botão do WhatsApp aparece aqui. Você pode fechar a página e voltar depois por este mesmo link.</p>
+    <p class="situacao" role="status"><span class="pulso" aria-hidden="true"></span><span id="pendente-status">Verificando a cada poucos segundos.</span></p>
+    <button type="button" class="btn btn--secundario" id="verificar-pendente">Verificar agora</button>
+  </section>
+
+  <section class="tela" data-tela="aprovado" hidden>
+    <div class="painel-escuro">
+      <h2 tabindex="-1">Pagamento confirmado</h2>
+      <a class="btn btn--whats" id="botao-whatsapp" href="#" rel="noopener">Entrar no grupo do WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <p>As edições chegam no grupo de avisos da Comunidade, toda manhã. Se fechar esta página, abra este link de novo neste aparelho: o botão continua aqui.</p>
+    </div>
+  </section>
+
+  <section class="tela" data-tela="erro-rede" hidden>
+    <h2 tabindex="-1">Não foi possível falar com o servidor</h2>
+    <p id="texto-erro-rede">Confira a conexão e tente de novo.</p>
+    <button type="button" class="btn" id="tentar-de-novo">Tentar de novo</button>
+  </section>
+
+  <section class="tela" data-tela="sem-resposta" hidden>
+    <h2 tabindex="-1">Não recebemos a resposta do seu pagamento</h2>
+    <p>O cartão pode ter sido cobrado antes de a página fechar. Confira a fatura do cartão e escreva para <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a> com o e-mail usado no pagamento: confirmamos o acesso por lá.</p>
+    <p>Se a cobrança não aparecer na fatura, você pode escolher a forma de pagamento de novo.</p>
+    <button type="button" class="btn btn--secundario" id="sair-sem-resposta">Escolher a forma de pagamento</button>
+  </section>
+
+  <section class="tela" data-tela="erro-config" hidden>
+    <h2 tabindex="-1">Pagamento indisponível no momento</h2>
+    <p>Não foi possível abrir o pagamento agora. Escreva para <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a> e enviaremos o acesso.</p>
+  </section>
+
+  <div class="rodape">
+    <p>Pagamento processado pelo Mercado Pago. Os dados do cartão são digitados no formulário seguro dele e ficam fora do Radar.</p>
+    <p>Vendido por Caue Dias. Dúvidas: <a href="mailto:radartribut@gmail.com">radartribut@gmail.com</a></p>
+  </div>
+</main>
+
+<script>
+// ---- Configuração: falta só URL_SERVIDOR, que o Caue preenche depois de publicar o servidor (README.md, passo 3) ----
+const CHAVE_PUBLICA = "APP_USR-d7ebeb1b-4c39-49a4-88c0-a109ee1092bf"; // chave pública do app do Mercado Pago (pública por natureza)
+const URL_SERVIDOR = "https://radar-pagamento.aue-s--gent.workers.dev"; // endereço do Worker, sem barra no fim
+
+(function () {
+  "use strict";
+
+  const INTERVALO_DA_CONSULTA_MS = 4000;
+  const TEMPO_LIMITE_DA_REDE_MS = 20000;
+  const CHAVE_DO_ARMAZEM = "radar-pagamento-v1";
+  const URL_MERCADO_PAGO_JS = "https://sdk.mercadopago.com/js/v2";
+  const URL_DEVICE_ID = "https://www.mercadopago.com/v2/security.js";
+  const CONVITES_ACEITOS = ["https://chat.whatsapp.com/", "https://whatsapp.com/"];
+
+  const ehMarcador = (valor) => /^__.*__$/.test(valor);
+  const $ = (seletor) => document.querySelector(seletor);
+
+  // ---------- Armazenamento (o navegador do Instagram às vezes bloqueia localStorage) ----------
+  let armazemEmMemoria = {};
+  function lerArmazem() {
+    try { return JSON.parse(localStorage.getItem(CHAVE_DO_ARMAZEM)) || {}; } catch (e) { return armazemEmMemoria; }
+  }
+  function gravarArmazem(dados) {
+    armazemEmMemoria = dados;
+    try { localStorage.setItem(CHAVE_DO_ARMAZEM, JSON.stringify(dados)); } catch (e) { /* segue só em memória */ }
+  }
+  function atualizarArmazem(mudancas) { gravarArmazem({ ...lerArmazem(), ...mudancas }); }
+  function esquecerPedido() {
+    const { tentativa, cartaoEnviado } = lerArmazem();
+    gravarArmazem({ ...(tentativa ? { tentativa } : {}), ...(cartaoEnviado ? { cartaoEnviado } : {}) });
+  }
+  function novaTentativa() {
+    const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(16) + Math.random().toString(16).slice(2, 14).padEnd(12, "0");
+    atualizarArmazem({ tentativa: id });
+    return id;
+  }
+  // Duplo clique, recarga e volta do app do banco reaproveitam a mesma tentativa: é ela a chave de idempotência do cartão.
+  function tentativaAtual() { return lerArmazem().tentativa || novaTentativa(); }
+
+  // ---------- Telas ----------
+  let telaAtual = "";
+  function mostrar(nome) {
+    telaAtual = nome;
+    document.querySelectorAll("[data-tela]").forEach((tela) => { tela.hidden = tela.dataset.tela !== nome; });
+    document.body.dataset.estado = nome;
+    const titulo = document.querySelector(`[data-tela="${nome}"] h2`);
+    if (titulo && nome !== "carregando") titulo.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    if (nome !== "pix-aguardando" && nome !== "pendente") pararConsulta();
+    if (nome === "pix-aguardando") ajustarAlturaDoCodigo();
+  }
+
+  function mostrarProcessando(titulo, texto) {
+    $("#titulo-processando").textContent = titulo;
+    $("#texto-processando").textContent = texto;
+    mostrar("processando");
+  }
+
+  // ---------- Trava única: toda ação que cria cobrança (Pix ou cartão) passa por aqui ----------
+  // Uma ação por vez, para qualquer botão, em vez de desabilitar botão por botão: duplo toque, Enter repetido e
+  // "Tentar de novo" durante uma chamada em voo caem no mesmo bloqueio.
+  let cobrancaEmAndamento = false;
+  async function comTrava(acao) {
+    if (cobrancaEmAndamento) return undefined;
+    cobrancaEmAndamento = true;
+    try { return await acao(); } finally { cobrancaEmAndamento = false; }
+  }
+
+  // ---------- Rede ----------
+  async function chamar(caminho, opcoes) {
+    const controle = new AbortController();
+    const relogio = setTimeout(() => controle.abort(), TEMPO_LIMITE_DA_REDE_MS);
+    try {
+      const resposta = await fetch(URL_SERVIDOR + caminho, { ...opcoes, signal: controle.signal });
+      let dados = null;
+      try { dados = await resposta.json(); } catch (e) { dados = null; }
+      return { status: resposta.status, dados };
+    } catch (e) {
+      return { status: 0, dados: null };
+    } finally {
+      clearTimeout(relogio);
+    }
+  }
+  function enviarJson(caminho, corpo) {
+    return chamar(caminho, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  }
+
+  // O botão "Tentar de novo" repete a última ação que falhou.
+  let acaoParaRepetir = null;
+  function mostrarErroDeRede(repetir, texto) {
+    acaoParaRepetir = repetir;
+    $("#texto-erro-rede").textContent = texto || "Confira a conexão e tente de novo.";
+    mostrar("erro-rede");
+  }
+
+  // ---------- Situação do pedido (Pix e cartão) ----------
+  let consultando = false;
+  let temporizador = null;
+
+  function pararConsulta() { clearInterval(temporizador); temporizador = null; }
+  function iniciarConsulta() {
+    pararConsulta();
+    temporizador = setInterval(() => verificar({ silencioso: true }), INTERVALO_DA_CONSULTA_MS);
+  }
+
+  function consultarSituacao(pedido) {
+    return chamar(`/situacao?pedido=${encodeURIComponent(pedido)}`, { method: "GET" });
+  }
+
+  function situacaoLocal(situacao, tipo, expiraEm) {
+    // Relógio do aparelho como segunda opinião: Pix pendente depois do prazo já venceu.
+    return situacao === "pendente" && tipo === "pix" && expiraEm && Date.now() > Date.parse(expiraEm) ? "vencido" : situacao;
+  }
+
+  // Texto de estado da tela de espera. Fica numa região role="status", então o leitor de tela o anuncia.
+  function anunciarEstado(texto) {
+    if (telaAtual === "pix-aguardando") $("#pix-status").textContent = texto;
+    else if (telaAtual === "pendente") $("#pendente-status").textContent = texto;
+  }
+
+  // O servidor recusou o comprovante guardado (400): apaga do aparelho e volta à escolha.
+  function descartarComprovanteInvalido() {
+    esquecerPedido();
+    $("#aviso-escolha").hidden = false;
+    mostrar("escolha");
+  }
+
+  // `silencioso`: durante a espera, falha de rede não troca de tela; a próxima consulta tenta de novo.
+  // Devolve o que aconteceu: a situação, "rede", "ocupado", "invalido" ou "mudou".
+  async function verificar(opcoes = {}) {
+    const { pedido, tipo, expira_em: expiraEm } = lerArmazem();
+    if (!pedido) return "mudou";
+    if (consultando) return "ocupado";
+    consultando = true;
+    const resposta = await consultarSituacao(pedido);
+    consultando = false;
+    if (lerArmazem().pedido !== pedido) return "mudou"; // o comprador trocou de pedido enquanto esperava
+
+    if (resposta.status === 400) { descartarComprovanteInvalido(); return "invalido"; }
+    if (resposta.status !== 200 || !resposta.dados) {
+      if (opcoes.silencioso) { anunciarEstado("Sem conexão agora. Tentando de novo."); return "rede"; }
+      mostrarErroDeRede(() => retomar(), "Não foi possível confirmar o pagamento agora. Tente de novo em instantes.");
+      return "rede";
+    }
+    const situacao = situacaoLocal(resposta.dados.situacao, tipo, expiraEm);
+    aplicarSituacao(situacao, resposta.dados.convite, tipo, resposta.dados.renovavel);
+    return situacao;
+  }
+
+  // Clique em "Já paguei" ou "Verificar agora": mostra "Verificando", depois o resultado, também para leitor de tela.
+  async function verificarPeloBotao(botao) {
+    if (botao.disabled) return;
+    const rotulo = botao.textContent;
+    botao.disabled = true;
+    botao.textContent = "Verificando…";
+    anunciarEstado("Verificando o pagamento…");
+    let resultado = await verificar();
+    if (resultado === "ocupado") { // uma consulta automática já está em voo: espera ela terminar
+      await new Promise((ok) => setTimeout(ok, 700));
+      resultado = "pendente";
+    }
+    botao.disabled = false;
+    botao.textContent = rotulo;
+    if (resultado === "pendente") anunciarEstado("Ainda não confirmou. Tentamos de novo em instantes.");
+  }
+
+  function aplicarSituacao(situacao, convite, tipo, renovavel) {
+    if (situacao === "aprovado") return mostrarAprovado(convite, tipo, renovavel);
+    if (situacao === "encerrado") return mostrar("encerrado");
+    if (situacao === "vencido") return mostrar("pix-vencido");
+    if (situacao === "recusado") return recusadoConfirmado(tipo);
+    if (tipo === "pix") { // pendente
+      if (telaAtual !== "pix-aguardando") mostrarPixAguardando();
+      anunciarEstado("Aguardando o pagamento. Esta tela confirma sozinha.");
+      return;
+    }
+    if (telaAtual !== "pendente") { mostrar("pendente"); iniciarConsulta(); }
+  }
+
+  // Recusa confirmada pelo servidor: o próximo cartão é uma tentativa nova, com chave de idempotência nova.
+  function recusadoConfirmado(tipo) {
+    if (tipo !== "pix") novaTentativa();
+    mostrar("recusado");
+  }
+
+  // O botão só existe na página quando há o que renovar: sem ele, a tela de aprovado tem um botão só.
+  function mostrarBotaoDeRenovar(visivel) {
+    const antigo = $("#renovar");
+    if (antigo) antigo.remove();
+    if (!visivel) return;
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.id = "renovar";
+    botao.className = "btn btn--secundario";
+    botao.textContent = "Renovar por mais 30 dias";
+    botao.addEventListener("click", () => { renovandoDe = lerArmazem().pedido || null; mostrarErroDoPix(""); });
+    $("#botao-whatsapp").closest(".painel-escuro").appendChild(botao);
+  }
+
+  function mostrarAprovado(convite, tipo, renovavel) {
+    const aceito = typeof convite === "string" && CONVITES_ACEITOS.some((prefixo) => convite.startsWith(prefixo));
+    if (!aceito) return mostrarErroDeRede(() => retomar(), "O pagamento foi confirmado, mas o link do grupo não chegou. Tente de novo; se persistir, escreva para radartribut@gmail.com.");
+    $("#botao-whatsapp").href = convite;
+    // Só o Pix vence em 30 dias, e o servidor só marca `renovavel` nos últimos 5 dias: logo depois de pagar, o botão do WhatsApp é o único.
+    mostrarBotaoDeRenovar(tipo === "pix" && renovavel === true);
+    mostrar("aprovado");
+  }
+
+  // Ao abrir a página com um pedido guardado (recarga, volta do app do banco): pergunta ao servidor onde parou.
+  async function retomar() {
+    mostrar("carregando");
+    const { pedido, tipo, expira_em: expiraEm } = lerArmazem();
+    const resposta = await consultarSituacao(pedido);
+    if (resposta.status === 400) return descartarComprovanteInvalido();
+    if (resposta.status !== 200 || !resposta.dados) {
+      return mostrarErroDeRede(() => retomar(), "Não foi possível confirmar o pagamento agora. Tente de novo em instantes.");
+    }
+    aplicarSituacao(situacaoLocal(resposta.dados.situacao, tipo, expiraEm), resposta.dados.convite, tipo, resposta.dados.renovavel);
+  }
+
+  // ---------- Pix ----------
+  let renovandoDe = null; // comprovante do Pix anterior, quando o comprador renova antes de os 30 dias acabarem
+
+  function horaDoPrazo(textoIso) {
+    const data = new Date(textoIso);
+    if (isNaN(data)) return "--:--";
+    return data.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
+  }
+
+  // A caixa do código cresce até mostrar todas as linhas: nada de rolagem interna escondendo parte do Pix.
+  function ajustarAlturaDoCodigo() {
+    const campo = $("#pix-codigo");
+    campo.style.height = "auto";
+    campo.style.height = (campo.scrollHeight + campo.offsetHeight - campo.clientHeight) + "px";
+  }
+
+  function mostrarPixAguardando() {
+    const { qr_code: codigo, qr_code_base64: imagem, expira_em: expiraEm } = lerArmazem();
+    $("#pix-codigo").value = codigo || "";
+    $("#pix-validade").textContent = horaDoPrazo(expiraEm);
+    $("#aviso-copia").textContent = "";
+    $("#copiar-codigo").textContent = "Copiar código";
+    const qr = $("#pix-qr");
+    if (imagem && /^[A-Za-z0-9+/=]+$/.test(imagem)) { qr.src = "data:image/png;base64," + imagem; qr.hidden = false; } else { qr.removeAttribute("src"); qr.hidden = true; }
+    mostrar("pix-aguardando");
+    iniciarConsulta();
+  }
+
+  const emailParece = (texto) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto);
+
+  function gerarPix(email) {
+    return comTrava(async () => {
+      mostrarProcessando("Gerando o Pix", "Aguarde alguns segundos.");
+      const corpo = renovandoDe ? { email, renova: renovandoDe } : { email };
+      const resposta = await enviarJson("/pix", corpo);
+      if (resposta.status === 200 && resposta.dados && resposta.dados.pedido) {
+        const { pedido, qr_code, qr_code_base64, expira_em } = resposta.dados;
+        renovandoDe = null;
+        gravarArmazem({ ...lerArmazem(), pedido, tipo: "pix", qr_code, qr_code_base64, expira_em });
+        return mostrarPixAguardando();
+      }
+      if (resposta.status === 400) return mostrarErroDoPix("Confira o e-mail e tente de novo.");
+      mostrarErroDeRede(() => gerarPix(email), "Não foi possível gerar o Pix agora. Tente de novo em instantes.");
+    });
+  }
+
+  function mostrarErroDoPix(texto) {
+    const erro = $("#erro-email-pix");
+    erro.textContent = texto;
+    erro.hidden = !texto;
+    $("#email-pix").setAttribute("aria-invalid", texto ? "true" : "false");
+    $("#nota-renovacao").hidden = !renovandoDe;
+    mostrar("pix-email");
+    if (texto) $("#email-pix").focus();
+  }
+
+  async function copiarCodigo() {
+    const campo = $("#pix-codigo");
+    let copiou = false;
+    try {
+      await navigator.clipboard.writeText(campo.value);
+      copiou = true;
+    } catch (e) {
+      campo.focus();
+      campo.select();
+      try { copiou = document.execCommand("copy"); } catch (e2) { copiou = false; }
+    }
+    $("#copiar-codigo").textContent = copiou ? "Código copiado" : "Copiar código";
+    $("#aviso-copia").textContent = copiou ? "Abra o app do banco, escolha Pix copia e cola e cole o código." : "Toque no código abaixo, selecione tudo e copie.";
+  }
+
+  // ---------- Cartão ----------
+  let cardForm = null;
+  let formularioMontado = false;
+
+  function carregarScript(url, atributos = {}) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = url;
+      Object.entries(atributos).forEach(([nome, valor]) => script.setAttribute(nome, valor));
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  function mostrarErroDoCartao(texto) {
+    const erro = $("#erro-cartao");
+    erro.textContent = texto || "";
+    erro.hidden = !texto;
+  }
+
+  // Sem o formulário seguro os campos não servem: esconde, e oferece Pix e nova tentativa.
+  function mostrarFalhaDoFormulario(texto) {
+    const erro = $("#erro-sdk");
+    erro.textContent = texto;
+    erro.hidden = false;
+    $("#campos-cartao").hidden = true;
+    $("#acoes-sdk").hidden = false;
+    $("#assinar-cartao").disabled = true;
+    $("#assinar-cartao").hidden = true; // ficam só o erro, "Pagar com Pix" e "Tentar de novo"
+    $("#nota-cancelar").hidden = true;
+  }
+
+  function restaurarFormulario() {
+    $("#erro-sdk").hidden = true;
+    $("#campos-cartao").hidden = false;
+    $("#acoes-sdk").hidden = true;
+    $("#assinar-cartao").hidden = false;
+    $("#nota-cancelar").hidden = false;
+  }
+
+  async function carregarFormulario() {
+    if (formularioMontado) return;
+    try {
+      if (!window.MercadoPago) await carregarScript(URL_MERCADO_PAGO_JS);
+      montarFormulario();
+    } catch (e) {
+      mostrarFalhaDoFormulario("O formulário seguro do cartão não carregou. Confira a conexão e tente de novo, ou pague com Pix.");
+    }
+  }
+
+  async function abrirCartao() {
+    tentativaAtual();
+    mostrar("cartao");
+    // O identificador do dispositivo ajuda a aprovar o pagamento, mas a página funciona sem ele.
+    if (!window.MP_DEVICE_SESSION_ID && !document.querySelector("script[data-device]")) {
+      carregarScript(URL_DEVICE_ID, { view: "checkout", "data-device": "1" }).catch(() => {});
+    }
+    await carregarFormulario();
+  }
+
+  function montarFormulario() {
+    const mp = new window.MercadoPago(CHAVE_PUBLICA, { locale: "pt-BR" });
+    cardForm = mp.cardForm({
+      amount: "19.90",
+      iframe: true,
+      form: {
+        id: "form-cartao",
+        cardNumber: { id: "campo-numero", placeholder: "0000 0000 0000 0000" },
+        expirationDate: { id: "campo-validade", placeholder: "MM/AA" },
+        securityCode: { id: "campo-cvv", placeholder: "CVV" },
+        cardholderName: { id: "campo-titular", placeholder: "Como está escrito no cartão" },
+        issuer: { id: "campo-emissor", placeholder: "Banco emissor" },
+        installments: { id: "campo-parcelas", placeholder: "Parcelas" },
+        identificationType: { id: "campo-tipo-doc", placeholder: "Tipo" },
+        identificationNumber: { id: "campo-doc", placeholder: "Somente números" },
+        cardholderEmail: { id: "campo-email-cartao", placeholder: "voce@email.com" },
+      },
+      callbacks: {
+        onFormMounted: (erro) => {
+          if (erro) return mostrarFalhaDoFormulario("O formulário seguro do cartão não carregou por completo. Tente de novo, ou pague com Pix.");
+          formularioMontado = true;
+          $("#assinar-cartao").disabled = false;
+        },
+        onSubmit: (evento) => { evento.preventDefault(); enviarCartao(); },
+        onError: () => { mostrarErroDoCartao("Confira os dados do cartão e tente de novo."); },
+      },
+    });
+  }
+
+  // O token do cartão vale uma vez só e nunca vai para o localStorage: fica nesta variável, para repetir o MESMO pedido
+  // (mesma tentativa, mesmo token) se a resposta se perder pela rede e a página continuar aberta.
+  let pedidoDeCartaoEmVoo = null;
+  let tentativasSemResposta = 0;
+
+  function enviarCartao() {
+    return comTrava(async () => {
+      mostrarErroDoCartao("");
+      const dados = cardForm.getCardFormData();
+      if (!dados || !dados.token) return mostrarErroDoCartao("Confira os dados do cartão e tente de novo.");
+      pedidoDeCartaoEmVoo = { email: dados.cardholderEmail, card_token_id: dados.token, tentativa: tentativaAtual() };
+      if (window.MP_DEVICE_SESSION_ID) pedidoDeCartaoEmVoo.device_id = window.MP_DEVICE_SESSION_ID;
+      tentativasSemResposta = 0;
+      atualizarArmazem({ cartaoEnviado: true }); // se a página fechar antes da resposta, a próxima abertura sabe disso
+      await transmitirCartao();
+    });
+  }
+
+  const repetirCartao = () => comTrava(transmitirCartao);
+
+  async function transmitirCartao() {
+    mostrarProcessando("Confirmando com o banco", "Mantenha esta página aberta. A resposta chega em alguns segundos.");
+    const resposta = await enviarJson("/cartao", pedidoDeCartaoEmVoo);
+
+    if (resposta.status === 200 && resposta.dados && resposta.dados.situacao) {
+      pedidoDeCartaoEmVoo = null;
+      atualizarArmazem({ cartaoEnviado: false });
+      const { situacao, pedido } = resposta.dados;
+      if (pedido) atualizarArmazem({ pedido, tipo: "cartao" });
+      if (situacao === "recusado") return recusadoConfirmado("cartao");
+      if (situacao === "aprovado") return retomar(); // o convite só vem de /situacao
+      mostrar("pendente");
+      return iniciarConsulta();
+    }
+    if (resposta.status === 400) { // o servidor recusou os dados antes de cobrar
+      pedidoDeCartaoEmVoo = null;
+      atualizarArmazem({ cartaoEnviado: false });
+      mostrar("cartao");
+      return mostrarErroDoCartao("Confira o e-mail e os dados do cartão e tente de novo.");
+    }
+    // Sem resposta (rede, 502): a cobrança pode ter sido feita. Só se repete o mesmo pedido, nunca uma digitação nova.
+    tentativasSemResposta += 1;
+    const texto = tentativasSemResposta < 2
+      ? "Não recebemos a resposta do banco, e o pagamento pode ter sido feito. Toque em Tentar de novo para repetir o mesmo pedido."
+      : "Ainda sem resposta. Não digite o cartão outra vez, porque a cobrança pode ter sido feita. Confira a fatura do cartão em alguns minutos e escreva para radartribut@gmail.com com o e-mail usado.";
+    mostrarErroDeRede(repetirCartao, texto);
+  }
+
+  // ---------- Ligações dos botões ----------
+  function escolher(forma) {
+    esquecerPedido();
+    renovandoDe = null;
+    if (forma === "pix") return mostrarErroDoPix("");
+    abrirCartao();
+  }
+
+  function ligarBotoes() {
+    document.querySelectorAll("[data-escolha]").forEach((b) => b.addEventListener("click", () => escolher(b.dataset.escolha)));
+    document.querySelectorAll("[data-voltar]").forEach((b) => b.addEventListener("click", () => {
+      if (renovandoDe) { renovandoDe = null; return retomar(); } // desistiu da renovação: volta ao botão do WhatsApp
+      mostrar("escolha");
+    }));
+    $("#form-pix").addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const email = $("#email-pix").value.trim();
+      if (!emailParece(email)) return mostrarErroDoPix("Digite um e-mail válido, como voce@email.com.");
+      mostrarErroDoPix("");
+      gerarPix(email);
+    });
+    $("#form-cartao").addEventListener("submit", (evento) => { if (!formularioMontado) evento.preventDefault(); });
+    $("#copiar-codigo").addEventListener("click", copiarCodigo);
+    $("#verificar-pix").addEventListener("click", (e) => verificarPeloBotao(e.currentTarget));
+    $("#verificar-pendente").addEventListener("click", (e) => verificarPeloBotao(e.currentTarget));
+    $("#novo-pix").addEventListener("click", () => { esquecerPedido(); mostrarErroDoPix(""); });
+    $("#outro-cartao").addEventListener("click", () => { esquecerPedido(); abrirCartao(); });
+    $("#recarregar-formulario").addEventListener("click", async () => { restaurarFormulario(); await carregarFormulario(); });
+    $("#sair-sem-resposta").addEventListener("click", () => { atualizarArmazem({ cartaoEnviado: false }); mostrar("escolha"); });
+    $("#tentar-de-novo").addEventListener("click", () => { if (acaoParaRepetir) acaoParaRepetir(); });
+    const aoVoltarParaAPagina = () => { if (telaAtual === "pix-aguardando" || telaAtual === "pendente") verificar({ silencioso: true }); };
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") aoVoltarParaAPagina(); });
+    window.addEventListener("online", aoVoltarParaAPagina);
+    window.addEventListener("resize", () => { if (telaAtual === "pix-aguardando") ajustarAlturaDoCodigo(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (telaAtual === "pix-aguardando") ajustarAlturaDoCodigo(); });
+  }
+
+  function iniciar() {
+    ligarBotoes();
+    if (ehMarcador(CHAVE_PUBLICA) || ehMarcador(URL_SERVIDOR)) return mostrar("erro-config");
+    const guardado = lerArmazem();
+    if (guardado.pedido) return retomar();
+    if (guardado.cartaoEnviado) return mostrar("sem-resposta"); // a página fechou com um cartão enviado e sem resposta
+    mostrar("escolha");
+  }
+
+  iniciar();
+})();
+</script>
+</body>
+</html>
